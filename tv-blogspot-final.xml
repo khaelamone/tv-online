@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html b:version='2' xmlns='http://www.w3.org/1999/xhtml'
+xmlns:b='http://www.google.com/2005/gml/b'
+xmlns:data='http://www.google.com/2005/gml/data'
+xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='UTF-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title>TV Online Indonesia</title>
+<link href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&amp;family=Barlow:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0a0a0a;color:#f0f0f5;font-family:'Barlow',sans-serif;height:100vh;overflow:hidden;}
+
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.07) 2px,rgba(0,0,0,0.07) 4px);pointer-events:none;z-index:9999;}
+
+.app{display:flex;flex-direction:column;height:100vh;}
+
+/* TOPBAR */
+.topbar{height:48px;background:#04040a;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;padding:0 16px;gap:10px;flex-shrink:0;z-index:100;position:relative;}
+.t-logo{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.t-mark{background:#e5091a;color:#fff;padding:2px 8px;border-radius:3px;font-size:12px;font-weight:900;letter-spacing:1px;}
+.t-sep{flex:1;}
+.t-live{display:flex;align-items:center;gap:5px;background:rgba(229,9,26,0.12);border:1px solid rgba(229,9,26,0.35);padding:3px 9px;border-radius:20px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#e5091a;}
+.t-dot{width:6px;height:6px;background:#e5091a;border-radius:50%;animation:blink 1.4s ease-in-out infinite;box-shadow:0 0 6px #e5091a;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.3;transform:scale(0.6);}}
+.t-clock{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;color:#6b6b80;letter-spacing:1px;min-width:65px;text-align:right;}
+
+/* AD TOP */
+.ad-top{background:#060610;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;padding:5px 10px;min-height:56px;flex-shrink:0;position:relative;}
+.ad-lbl{position:absolute;top:3px;right:7px;font-size:9px;color:#6b6b80;letter-spacing:1px;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;}
+.ad-ph{width:100%;max-width:728px;height:44px;background:#16161f;border-radius:4px;border:1px dashed rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:#6b6b80;text-transform:uppercase;}
+
+/* IFRAME WRAP */
+.frame-wrap{flex:1;position:relative;background:#000;overflow:hidden;min-height:0;}
+.frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;display:block;}
+
+/* Loading screen */
+.frame-loading{position:absolute;inset:0;background:#0a0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:10;transition:opacity 0.5s;}
+.frame-loading.hidden{opacity:0;pointer-events:none;}
+.fl-logo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;letter-spacing:3px;color:#fff;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.fl-mark{background:#e5091a;color:#fff;padding:2px 8px;border-radius:3px;font-size:12px;}
+.fl-spin{width:40px;height:40px;border:3px solid #1f1f2e;border-top-color:#e5091a;border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.fl-txt{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;color:#6b6b80;text-transform:uppercase;}
+
+/* AD BOTTOM */
+.ad-bot{background:#060610;border-top:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;padding:5px 10px;min-height:60px;flex-shrink:0;position:relative;}
+
+/* FOOTER */
+.footer{background:#04040a;border-top:1px solid rgba(255,255,255,0.07);padding:7px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;flex-shrink:0;}
+.footer-l{font-size:10px;color:#6b6b80;}
+.footer-l strong{color:#f0f0f5;}
+.yt-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;background:#e5091a;color:#fff;border-radius:4px;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s;}
+.yt-btn:hover{background:#9b0612;transform:translateY(-1px);}
+
+@media(max-width:768px){
+  html,body{height:auto;overflow:auto;}
+  .app{height:auto;}
+  .frame-wrap{height:85vh;flex:none;}
+}
+
+]]></b:skin>
+</head>
+<body>
+<b:section id='main' showaddelement='yes'>
+<b:widget id='HTML1' locked='false' title='TV Online Indonesia' type='HTML' version='1'>
+<b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
+<b:includable id='main'>
+<div class='app'>
+
+<div class='topbar'>
+  <div class='t-logo'>
+    <span class='t-mark'>&#128250;</span>
+    TV Online Indonesia
+  </div>
+  <div class='t-sep'></div>
+  <div class='t-live'><div class='t-dot'></div>SIARAN LIVE</div>
+  <div class='t-clock' id='tclock'>--:--:--</div>
+</div>
+
+<div class='ad-top'>
+  <div class='ad-lbl'>IKLAN</div>
+  <!-- Ganti div berikut dengan kode Google AdSense -->
+  <div class='ad-ph'>BANNER IKLAN 728&#215;50 &#8212; Pasang Kode AdSense di Sini</div>
+</div>
+
+<div class='frame-wrap'>
+  <div class='frame-loading' id='frameLoading'>
+    <div class='fl-logo'><span class='fl-mark'>&#128250;</span>TV Online Indonesia</div>
+    <div class='fl-spin'></div>
+    <div class='fl-txt'>Memuat aplikasi...</div>
+  </div>
+  <iframe
+    id='tvMainFrame'
+    src='https://keen-twilight-46a96c.netlify.app/'
+    allow='autoplay; fullscreen'
+    allowfullscreen='true'
+    onload='document.getElementById(&quot;frameLoading&quot;).classList.add(&quot;hidden&quot;)'>
+  </iframe>
+</div>
+
+<div class='ad-bot'>
+  <div class='ad-lbl'>IKLAN</div>
+  <!-- Ganti div berikut dengan kode Google AdSense -->
+  <div class='ad-ph'>BANNER IKLAN 728&#215;90 &#8212; Pasang Kode AdSense di Sini</div>
+</div>
+
+<div class='footer'>
+  <div class='footer-l'>
+    &#169; 2026 TV Online Indonesia &#160;&#183;&#160; Template by <strong>Dzaky Net</strong>
+    &#160;&#183;&#160; 61 channel &#183; 5 kategori
+  </div>
+  <a class='yt-btn' href='https://youtu.be/FPLAG7nrcgQ' target='_blank'>&#9654; Tutorial YouTube</a>
+</div>
+</div>
+
+<script type='text/javascript'>
+//<![CDATA[
+function updateClock() {
+  var now = new Date();
+  var h = String(now.getHours()).padStart(2,'0');
+  var m = String(now.getMinutes()).padStart(2,'0');
+  var s = String(now.getSeconds()).padStart(2,'0');
+  var el = document.getElementById('tclock');
+  if (el) el.textContent = h+':'+m+':'+s;
+}
+setInterval(updateClock, 1000);
+updateClock();
+//]]>
+</script>
+</b:includable>
+</b:widget>
+</b:section>
+</body>
+</html>
